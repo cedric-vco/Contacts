@@ -1,16 +1,58 @@
-def menu():  # SOC, Séparation de la construction et de l’affichage
-    print("Kleio - Gestion de contacts".center(100))  # SPOT
-    print(("~" * 27).center(100))
-    print("""
-        \r1.\tVoir tous les contacts.
-        \r2.\tAfficher un contact.
-        \r3.\tRechercher un contact.
-        \r4.\tAjouter un contact.
-        \r5.\tModifier un contact.
-        \r6\tSupprimer un contact.
-        \n0.\tQuitter.
-        """)
+TITLE = "Kleio - Gestion de contacts"
+SIZE = 100
+MENU_OPTIONS = [
+    "Voir tous les contacts",
+    "Afficher un contact",
+    "Rechercher un contact",
+    "Ajouter un contact",
+    "Modifier un contact",
+    "Supprimer un contact",
+]
+
+
+def __show_menu(menu: str):  # Affichage du menu
+    """ """
+    print(TITLE.center(SIZE))  # SPOT
+    print(("~" * len(TITLE)).center(SIZE))
+    print(menu)
+    print("\n0.\tQuitter.")
+
+
+def __build_menu() -> str:  # Génération du menu
+    """ """
+    m = ""
+    for i, option in enumerate(MENU_OPTIONS, start=1):
+        m += f"\n{i}\t{option}."
+    return m
+
+
+def run_app():  # Composition du menu
+    """ """
+    menu = __build_menu()
+    selection = -1
+
+    while selection != 0:
+        __show_menu(menu)
+        selection = int(input("Votre choix > "))  # SOC et protection du choix
+
+        match selection:
+            case 1:
+                pass
+            case 2:
+                pass
+            case 3:
+                pass
+            case 4:
+                pass
+            case 5:
+                pass
+            case 6:
+                pass
+            case 0:
+                print("Au revoir")
+            case _:
+                print("Choix invalide")
 
 
 if __name__ == "__main__":
-    menu()
+    run_app()

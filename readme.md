@@ -24,8 +24,8 @@ Le stockage en mémoire se fait via une _liste_ de **dicts**:
 
 Les actions s’afficheront dans un **menu de sélection**
 
-- [ ] Afficher le menu.
-  - [ ] Créer le sélecteur.
+- [x] Afficher le menu.
+- [ ] Créer le sélecteur.
 - [ ] Voir tous les contacts.
 - [ ] Afficher les détails d’un contact.
 - [ ] Trouver un contact (par son nom).
