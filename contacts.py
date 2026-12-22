@@ -26,6 +26,14 @@ def __build_menu() -> str:  # Génération du menu
     return m
 
 
+def __select_menu() -> int:  # Refactoring SOC
+    """ """
+    while True:
+        sel = input("Votre choix > ")
+        if sel.isdecimal() and int(sel) <= len(MENU_OPTIONS):
+            return int(sel)
+
+
 def run_app():  # Composition du menu
     """ """
     menu = __build_menu()
@@ -33,7 +41,7 @@ def run_app():  # Composition du menu
 
     while selection != 0:
         __show_menu(menu)
-        selection = int(input("Votre choix > "))  # SOC et protection du choix
+        selection = __select_menu()
 
         match selection:
             case 1:
