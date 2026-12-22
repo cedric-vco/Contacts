@@ -62,3 +62,6 @@ Il est nécessaire de créer une fonction qui vérifie l’entrée utilisateur p
 
 ## Voir tous les contacts
 Une question se pose : _comment_ stocker les contacts ?
+
+## Afficher les détails d’un contact
+L’intérêt ici est de passer l’*id* (existant) d’un contact afin d’afficher toute la fiche contact.

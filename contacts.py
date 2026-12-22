@@ -47,7 +47,7 @@ def run_app(contacts: list[dict[int, str]]):  # Composition du menu
             case 1:
                 show_all_contacts(contacts)
             case 2:
-                pass
+                show_contact(contacts)
             case 3:
                 pass
             case 4:
@@ -62,8 +62,20 @@ def run_app(contacts: list[dict[int, str]]):  # Composition du menu
                 print("Choix invalide")
 
 def show_all_contacts(contacts: list[dict[int, str]]):
+    """ """
     for contact in contacts:
         print(f"{contact['id']} — {contact['lname'].upper()} {contact['lname']} ")
+
+def show_contact(contacts: list[dict[int, str]]):
+    """ """
+    id = int(input("Entrez l’id d’un contact > "))  # SOC, séparer et protéger
+    found = [c for c in contacts if c["id"] == id]  # l’id est unique
+    for f in found:
+        print(f["id"])
+        print(f"{f['lname'].upper()}")
+        print(f["fname"])
+        print(f["email"])
+
 
 if __name__ == "__main__":
     # Création de dummies
