@@ -20,7 +20,9 @@ def __show_menu(menu: str):  # Affichage du menu
 
 def __build_menu() -> str:  # Génération du menu
     """ """
-    return "".join(f"\n{i}\t{option}." for i,option in enumerate(MENU_OPTIONS,start=1))
+    return "".join(
+        f"\n{i}\t{option}." for i, option in enumerate(MENU_OPTIONS, start=1)
+    )
 
 
 def __select_menu() -> int:  # Refactoring SOC
@@ -48,7 +50,7 @@ def run_app(contacts: list[dict]):  # Composition du menu
             case 3:
                 find_contacts(contacts)
             case 4:
-                pass
+                add_contact(contacts)
             case 5:
                 pass
             case 6:
@@ -93,15 +95,19 @@ def __find_by_name(contacts: list[dict], search: str) -> list[dict]:
         if search in c["fname"].lower() or search in c["lname"].lower()
     ]
 
+
 def __next_id(contacts: list[dict]) -> int:
     """ """
     return max([c for c in contacts["id"]]) + 1
 
 
-def __make_contact(
-    id: int, fname: str, lname: str, email: str
-) -> dict:  # Il faudrait vérifier les inputs.
+def __make_contact(id: int, fname: str, lname: str, email: str) -> dict:
     """ """
+    if not lname.strip():
+        raise ValueError("Le nom est obligatoire")
+    if "@" not in email or "." not in email:
+        raise ValueError("Adresse email incorrecte")
+
     return {"id": id, "fname": fname, "lname": lname, "email": email}
 
 
@@ -112,6 +118,14 @@ def find_contacts(contacts: list[dict]):
     show_all_contacts(found)
 
 
+def __show_contact_details(contact: dict):
+    """ """
+    print(contact["id"])
+    print(f"{contact['lname'].upper()}")
+    print(contact["fname"])
+    print(contact["email"])
+
+
 def show_contact(contacts: list[dict]):
     """ """
     id = __ask_for_id(contacts)
@@ -119,24 +133,26 @@ def show_contact(contacts: list[dict]):
 
     if found is None:
         print("Contact introuvable")
-        return
+    else:
+        __show_contact_details(found)
 
-    print(found["id"])
-    print(f"{found['lname'].upper()}")
-    print(found["fname"])
-    print(found["email"])
 
 def add_contact(
     contacts: list[dict],
-) -> dict:
+):
     """ """
     id = __next_id(contacts)
     fname = input("Entrez le prénom > ")
     lname = input("Entrez le nom > ")
     email = input("Entrez l’adresse email > ")
 
-    contact = __make_contact(id, fname, lname, email)
+    try:
+        contact = __make_contact(id, fname, lname, email)
+    except ValueError as e:
+        print(e)
+        return
     contacts.append(contact)
+    __show_contact_details(contact)
 
 
 if __name__ == "__main__":

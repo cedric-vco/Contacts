@@ -29,7 +29,7 @@ Les actions s’afficheront dans un **menu de sélection**
 - [x] Voir tous les contacts.
 - [x] Afficher les détails d’un contact.
 - [x] Trouver un contact (par son nom).
-- [ ] Ajouter un contact.
+- [x] Ajouter un contact.
 - [ ] Modifier un contact.
 - [ ] Supprimer un contact.
 - [ ] Sauvegarder les données (persistance).
@@ -72,3 +72,4 @@ La fonction doit renvoyer **tous** les contacts dont le *nom* ou le *prénom* co
 ## Ajouter un contact
 La fonction doit créer un dictionnaire puis l’ajouter à la liste. L’*id* doit être censément unique.
 Il serait également nécessaire de vérifier que l’on rentre a minima un **lname** et un **email**.
+=> extraction de __show_contact_details.
