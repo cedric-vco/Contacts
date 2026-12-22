@@ -1,4 +1,10 @@
+import json
+from pathlib import Path
+
 TITLE = "Kleio - Gestion de contacts"
+FILE = Path(__file__).with_name(
+    "contacts.json"
+)  # place le fichier de sauvegarde à côté du script Python.
 SIZE = 100
 MENU_OPTIONS = [
     "Voir tous les contacts",
@@ -89,8 +95,25 @@ def __replace_contact(contacts: list[dict], old: dict, new: dict):
     """ """
     contacts[contacts.index(old)] = new
 
+
 def __delete_contact(contacts: list[dict], id: int):
+    """ """
     contacts[:] = [c for c in contacts if c["id"] != id]
+
+
+def __save_contacts(contacts: list[dict]):
+    """ """
+    FILE.write_text(
+        json.dumps(contacts, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+
+def __load_contacts() -> list[dict]:
+    """ """
+    if not FILE.exists():
+        return []
+    return json.loads(FILE.read_text(encoding="utf-8"))
+
 
 def run_app(contacts: list[dict]):  # Composition du menu
     """ """
@@ -137,8 +160,7 @@ def show_contact(contacts: list[dict]):
     """ """
     id = __ask_for_id(contacts)
     found = __find_by_id(id, contacts)
-    else:
-        __show_contact_details(found)
+    __show_contact_details(found)
 
 
 def add_contact(contacts: list[dict]):
@@ -185,13 +207,6 @@ def remove_contact(contacts: list[dict]):  # Répétition de code: DRY !
 
 if __name__ == "__main__":
     # Création de dummies
-    contacts: list[dict] = [
-        {
-            "id": 1,
-            "fname": "Rocky",
-            "lname": "Lémoche",
-            "email": "rocky.lemoche@local.lan",
-        },
-        {"id": 2, "fname": "Anne", "lname": "Onyme", "email": "anne.onyme@local.lan"},
-    ]
+    contacts: list[dict] = __load_contacts()
     run_app(contacts)
+    __save_contacts(contacts)

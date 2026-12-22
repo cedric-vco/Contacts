@@ -31,7 +31,7 @@ Les actions s’afficheront dans un **menu de sélection**
 - [x] Trouver un contact (par son nom).
 - [x] Ajouter un contact.
 - [x] Modifier un contact.
-- [ ] Supprimer un contact.
+- [x] Supprimer un contact.
 - [ ] Sauvegarder les données (persistance).
 - [ ] Charger les données.
 
@@ -79,3 +79,12 @@ Il s'agit de retrouver le contact à modifier, de mettre à jour ses valeurs, pu
 
 ## Supprimer un contact
 Il s’agit de supprimer le contact en fonction de l’id dans la liste.
+
+## Persistence
+Ajouter la sauvegarde et le chargement. Pour le format, nous allons prendre un fichier ouvert tel que le **JSON**.
+
+## Améliorations (demande des *librairies*)
+- ajouter *colorama* pour ajouter des couleurs.
+- utiliser *TypedDict* pour le typage plus fin.
+- passer en *POO* pour supprimer la contrainte de passer `contacts` dans toutes les fonctions.
+
