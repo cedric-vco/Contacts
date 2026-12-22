@@ -76,3 +76,6 @@ Il serait également nécessaire de vérifier que l’on rentre a minima un **ln
 
 ## Modification de contact
 Il s'agit de retrouver le contact à modifier, de mettre à jour ses valeurs, puis de le remplacer dans la liste. Les fonctions déjà écrites peuvent être réutilisées pour y parvenir.
+
+## Supprimer un contact
+Il s’agit de supprimer le contact en fonction de l’id dans la liste.

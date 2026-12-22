@@ -111,7 +111,7 @@ def run_app(contacts: list[dict]):  # Composition du menu
             case 5:
                 edit_contact(contacts)
             case 6:
-                pass
+                remove_contact(contacts)
             case 0:
                 print("Au revoir")
             case _:
@@ -183,6 +183,16 @@ def edit_contact(contact: list[dict]):
 
     __show_contact_details(new)
 
+def remove_contact(contact: list[dict]):
+    """ """
+    id = __ask_for_id(contacts)
+    contact = __find_by_id(id, contacts)
+
+    if contact is None:
+        print("Contact introuvable")
+        return
+
+    contacts.remove(contact)
 
 if __name__ == "__main__":
     # Création de dummies
