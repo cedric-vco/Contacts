@@ -89,6 +89,8 @@ def __replace_contact(contacts: list[dict], old: dict, new: dict):
     """ """
     contacts[contacts.index(old)] = new
 
+def __delete_contact(contacts: list[dict], id: int):
+    contacts[:] = [c for c in contacts if c["id"] != id]
 
 def run_app(contacts: list[dict]):  # Composition du menu
     """ """
@@ -135,16 +137,11 @@ def show_contact(contacts: list[dict]):
     """ """
     id = __ask_for_id(contacts)
     found = __find_by_id(id, contacts)
-
-    if found is None:
-        print("Contact introuvable")
     else:
         __show_contact_details(found)
 
 
-def add_contact(
-    contacts: list[dict],
-):
+def add_contact(contacts: list[dict]):
     """ """
     id = __next_id(contacts)
     fname = input("Entrez le prénom > ")
@@ -165,10 +162,6 @@ def edit_contact(contact: list[dict]):
     id = __ask_for_id(contacts)
     old = __find_by_id(id, contacts)
 
-    if old is None:
-        print("Contact introuvable")
-        return
-
     fname = input(f"Prénom [{old['fname']}] > ") or old["fname"]
     lname = input(f"Nom [{old['lname']}] > ") or old["lname"]
     email = input(f"Email [{old['email']}] > ") or old["email"]
@@ -183,16 +176,12 @@ def edit_contact(contact: list[dict]):
 
     __show_contact_details(new)
 
-def remove_contact(contact: list[dict]):
+
+def remove_contact(contacts: list[dict]):  # Répétition de code: DRY !
     """ """
     id = __ask_for_id(contacts)
-    contact = __find_by_id(id, contacts)
+    __delete_contact(contacts, id)
 
-    if contact is None:
-        print("Contact introuvable")
-        return
-
-    contacts.remove(contact)
 
 if __name__ == "__main__":
     # Création de dummies
