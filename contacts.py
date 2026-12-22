@@ -1,7 +1,10 @@
 import json
 from pathlib import Path
+from typing import TypedDict
 
 from colorama import Fore, Style, init
+
+Contact = TypedDict("Contact", {"id": int, "fname": str, "lname": str, "email": str})
 
 TITLE = "Kleio - Gestion de contacts"
 FILE = Path(__file__).with_name(
@@ -60,7 +63,7 @@ def __select_menu() -> int:  # Refactoring SOC
             return int(sel)
 
 
-def __ask_for_id(contacts: list[dict]):
+def __ask_for_id(contacts: list[Contact]):
     """Ask for an id until an existing one is entered.
 
     Args:
@@ -81,7 +84,7 @@ def __ask_for_id(contacts: list[dict]):
             __error("Veuillez réessayer")
 
 
-def __find_by_id(id: int, contacts: list[dict]):
+def __find_by_id(id: int, contacts: list[Contact]):
     """Find a contact by its id.
 
     Args:
@@ -95,7 +98,7 @@ def __find_by_id(id: int, contacts: list[dict]):
     return next((c for c in contacts if c["id"] == id), None)
 
 
-def __find_by_name(contacts: list[dict], search: str) -> list[dict]:
+def __find_by_name(contacts: list[Contact], search: str) -> list[Contact]:
     """Find the contacts whose first or last name contains the text.
 
     The search is case-insensitive.
@@ -115,7 +118,7 @@ def __find_by_name(contacts: list[dict], search: str) -> list[dict]:
     ]
 
 
-def __next_id(contacts: list[dict]) -> int:
+def __next_id(contacts: list[Contact]) -> int:
     """Compute the id of the next contact.
 
     Args:
@@ -127,7 +130,7 @@ def __next_id(contacts: list[dict]) -> int:
     return max((c["id"] for c in contacts), default=0) + 1
 
 
-def __make_contact(id: int, fname: str, lname: str, email: str) -> dict:
+def __make_contact(id: int, fname: str, lname: str, email: str) -> Contact:
     """Build a contact after checking its values.
 
     Leading and trailing spaces are removed from each field.
@@ -154,7 +157,7 @@ def __make_contact(id: int, fname: str, lname: str, email: str) -> dict:
     return {"id": id, "fname": fname, "lname": lname, "email": email}
 
 
-def __show_contact_details(contact: dict):
+def __show_contact_details(contact: Contact):
     """Display the information of a contact.
 
     Args:
@@ -166,7 +169,7 @@ def __show_contact_details(contact: dict):
     print(contact["email"])
 
 
-def __replace_contact(contacts: list[dict], old: dict, new: dict):
+def __replace_contact(contacts: list[Contact], old: Contact, new: Contact):
     """Replace a contact with a new one in the list.
 
     Modifies the list in place.
@@ -179,7 +182,7 @@ def __replace_contact(contacts: list[dict], old: dict, new: dict):
     contacts[contacts.index(old)] = new
 
 
-def __delete_contact(contacts: list[dict], id: int):
+def __delete_contact(contacts: list[Contact], id: int):
     """Delete the contact with this id.
 
     Modifies the list in place. Does nothing if the id does not exist.
@@ -191,7 +194,7 @@ def __delete_contact(contacts: list[dict], id: int):
     contacts[:] = [c for c in contacts if c["id"] != id]
 
 
-def __save_contacts(contacts: list[dict]):
+def __save_contacts(contacts: list[Contact]):
     """Save the contacts to the JSON file.
 
     The file is overwritten on each call.
@@ -204,7 +207,7 @@ def __save_contacts(contacts: list[dict]):
     )
 
 
-def __load_contacts() -> list[dict]:
+def __load_contacts() -> list[Contact]:
     """Load the contacts from the JSON file.
 
     Returns:
@@ -215,7 +218,7 @@ def __load_contacts() -> list[dict]:
     return json.loads(FILE.read_text(encoding="utf-8"))
 
 
-def run_app(contacts: list[dict]):  # Composition du menu
+def run_app(contacts: list[Contact]):  # Composition du menu
     """Run the menu loop until the user quits.
 
     Args:
@@ -247,7 +250,7 @@ def run_app(contacts: list[dict]):  # Composition du menu
                 print("Choix invalide")
 
 
-def show_all_contacts(contacts: list[dict]):
+def show_all_contacts(contacts: list[Contact]):
     """Display all contacts, one line per contact.
 
     Args:
@@ -257,7 +260,7 @@ def show_all_contacts(contacts: list[dict]):
         print(f"{contact['id']} — {contact['lname'].upper()} {contact['fname']} ")
 
 
-def find_contacts(contacts: list[dict]):
+def find_contacts(contacts: list[Contact]):
     """Ask for a text and display the matching contacts.
 
     Args:
@@ -268,7 +271,7 @@ def find_contacts(contacts: list[dict]):
     show_all_contacts(found)
 
 
-def show_contact(contacts: list[dict]):
+def show_contact(contacts: list[Contact]):
     """Ask for an id and display the matching contact.
 
     Args:
@@ -279,7 +282,7 @@ def show_contact(contacts: list[dict]):
     __show_contact_details(found)
 
 
-def add_contact(contacts: list[dict]):
+def add_contact(contacts: list[Contact]):
     """Ask for the details of a new contact and add it to the list.
 
     On a validation error, the message is displayed and nothing is added.
@@ -296,14 +299,14 @@ def add_contact(contacts: list[dict]):
     try:
         contact = __make_contact(id, fname, lname, email)
     except ValueError as e:
-        __error(e)
+        __error(str(e))
         return
     contacts.append(contact)
     __save_contacts(contacts)
     __show_contact_details(contact)
 
 
-def edit_contact(contacts: list[dict]):
+def edit_contact(contacts: list[Contact]):
     """Edit an existing contact.
 
     Asks for an id, then for the new values. An empty input keeps the
@@ -323,7 +326,7 @@ def edit_contact(contacts: list[dict]):
     try:
         new = __make_contact(id, fname, lname, email)
     except ValueError as e:
-        __error(e)
+        __error(str(e))
         return
 
     __replace_contact(contacts, old, new)
@@ -332,7 +335,7 @@ def edit_contact(contacts: list[dict]):
     __show_contact_details(new)
 
 
-def remove_contact(contacts: list[dict]):
+def remove_contact(contacts: list[Contact]):
     """Ask for an id and delete the matching contact.
 
     The list is saved after the deletion.
@@ -347,5 +350,5 @@ def remove_contact(contacts: list[dict]):
 
 if __name__ == "__main__":
     init()
-    contacts: list[dict] = __load_contacts()
+    contacts: list[Contact] = __load_contacts()
     run_app(contacts)
