@@ -63,4 +63,14 @@ def run_app():  # Composition du menu
 
 
 if __name__ == "__main__":
+    # Création de dummies
+    contacts: list[dict[int, str, str, str]] = [
+        {
+            "id": 1,
+            "fname": "Rocky",
+            "lname": "Lémoche",
+            "email": "rocky.lemoche@local.lan",
+        },
+        {"id": 2, "fname": "Anne", "lname": "Onyme", "email": "anne.onyme@local.lan"},
+    ]
     run_app()
