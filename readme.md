@@ -30,7 +30,7 @@ Les actions s’afficheront dans un **menu de sélection**
 - [x] Afficher les détails d’un contact.
 - [x] Trouver un contact (par son nom).
 - [x] Ajouter un contact.
-- [ ] Modifier un contact.
+- [x] Modifier un contact.
 - [ ] Supprimer un contact.
 - [ ] Sauvegarder les données (persistance).
 - [ ] Charger les données.

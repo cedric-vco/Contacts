@@ -77,6 +77,19 @@ def __make_contact(id: int, fname: str, lname: str, email: str) -> dict:
     return {"id": id, "fname": fname, "lname": lname, "email": email}
 
 
+def __show_contact_details(contact: dict):
+    """ """
+    print(contact["id"])
+    print(f"{contact['lname'].upper()}")
+    print(contact["fname"])
+    print(contact["email"])
+
+
+def __replace_contact(contacts: list[dict], old: dict, new: dict):
+    """ """
+    contacts[contacts.index(old)] = new
+
+
 def run_app(contacts: list[dict]):  # Composition du menu
     """ """
     menu = __build_menu()
@@ -116,14 +129,6 @@ def find_contacts(contacts: list[dict]):
     search = input("Chercher par nom/prénom > ")
     found = __find_by_name(contacts, search)
     show_all_contacts(found)
-
-
-def __show_contact_details(contact: dict):
-    """ """
-    print(contact["id"])
-    print(f"{contact['lname'].upper()}")
-    print(contact["fname"])
-    print(contact["email"])
 
 
 def show_contact(contacts: list[dict]):
@@ -174,7 +179,8 @@ def edit_contact(contact: list[dict]):
         print(e)
         return
 
-    contacts[contacts.index(old)] = new  # SOC. Une fonction "pure" est préférable.
+    __replace_contact(contacts, old, new)
+
     __show_contact_details(new)
 
 
