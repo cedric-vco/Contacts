@@ -34,7 +34,7 @@ def __select_menu() -> int:  # Refactoring SOC
             return int(sel)
 
 
-def run_app():  # Composition du menu
+def run_app(contacts: list[dict[int, str]]):  # Composition du menu
     """ """
     menu = __build_menu()
     selection = -1
@@ -45,7 +45,7 @@ def run_app():  # Composition du menu
 
         match selection:
             case 1:
-                pass
+                show_all_contacts(contacts)
             case 2:
                 pass
             case 3:
@@ -61,10 +61,13 @@ def run_app():  # Composition du menu
             case _:
                 print("Choix invalide")
 
+def show_all_contacts(contacts: list[dict[int, str]]):
+    for contact in contacts:
+        print(f"{contact['id']} — {contact['lname'].upper()} {contact['lname']} ")
 
 if __name__ == "__main__":
     # Création de dummies
-    contacts: list[dict[int, str, str, str]] = [
+    contacts: list[dict[int, str]] = [
         {
             "id": 1,
             "fname": "Rocky",
@@ -73,4 +76,4 @@ if __name__ == "__main__":
         },
         {"id": 2, "fname": "Anne", "lname": "Onyme", "email": "anne.onyme@local.lan"},
     ]
-    run_app()
+    run_app(contacts)
