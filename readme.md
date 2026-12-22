@@ -73,3 +73,6 @@ La fonction doit renvoyer **tous** les contacts dont le *nom* ou le *prénom* co
 La fonction doit créer un dictionnaire puis l’ajouter à la liste. L’*id* doit être censément unique.
 Il serait également nécessaire de vérifier que l’on rentre a minima un **lname** et un **email**.
 => extraction de __show_contact_details.
+
+## Modification de contact
+Il s'agit de retrouver le contact à modifier, de mettre à jour ses valeurs, puis de le remplacer dans la liste. Les fonctions déjà écrites peuvent être réutilisées pour y parvenir.

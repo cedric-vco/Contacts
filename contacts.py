@@ -33,40 +33,6 @@ def __select_menu() -> int:  # Refactoring SOC
             return int(sel)
 
 
-def run_app(contacts: list[dict]):  # Composition du menu
-    """ """
-    menu = __build_menu()
-    selection = -1
-
-    while selection != 0:
-        __show_menu(menu)
-        selection = __select_menu()
-
-        match selection:
-            case 1:
-                show_all_contacts(contacts)
-            case 2:
-                show_contact(contacts)
-            case 3:
-                find_contacts(contacts)
-            case 4:
-                add_contact(contacts)
-            case 5:
-                pass
-            case 6:
-                pass
-            case 0:
-                print("Au revoir")
-            case _:
-                print("Choix invalide")
-
-
-def show_all_contacts(contacts: list[dict]):
-    """ """
-    for contact in contacts:
-        print(f"{contact['id']} — {contact['lname'].upper()} {contact['lname']} ")
-
-
 def __ask_for_id(contacts: list[dict]):
     """ """
     valid_ids = {c["id"] for c in contacts}
@@ -111,6 +77,40 @@ def __make_contact(id: int, fname: str, lname: str, email: str) -> dict:
     return {"id": id, "fname": fname, "lname": lname, "email": email}
 
 
+def run_app(contacts: list[dict]):  # Composition du menu
+    """ """
+    menu = __build_menu()
+    selection = -1
+
+    while selection != 0:
+        __show_menu(menu)
+        selection = __select_menu()
+
+        match selection:
+            case 1:
+                show_all_contacts(contacts)
+            case 2:
+                show_contact(contacts)
+            case 3:
+                find_contacts(contacts)
+            case 4:
+                add_contact(contacts)
+            case 5:
+                edit_contact(contacts)
+            case 6:
+                pass
+            case 0:
+                print("Au revoir")
+            case _:
+                print("Choix invalide")
+
+
+def show_all_contacts(contacts: list[dict]):
+    """ """
+    for contact in contacts:
+        print(f"{contact['id']} — {contact['lname'].upper()} {contact['lname']} ")
+
+
 def find_contacts(contacts: list[dict]):
     """ """
     search = input("Chercher par nom/prénom > ")
@@ -153,6 +153,29 @@ def add_contact(
         return
     contacts.append(contact)
     __show_contact_details(contact)
+
+
+def edit_contact(contact: list[dict]):
+    """ """
+    id = __ask_for_id(contacts)
+    old = __find_by_id(id, contacts)
+
+    if old is None:
+        print("Contact introuvable")
+        return
+
+    fname = input(f"Prénom [{old['fname']}] > ") or old["fname"]
+    lname = input(f"Nom [{old['lname']}] > ") or old["lname"]
+    email = input(f"Email [{old['email']}] > ") or old["email"]
+
+    try:
+        new = __make_contact(id, fname, lname, email)
+    except ValueError as e:
+        print(e)
+        return
+
+    contacts[contacts.index(old)] = new  # SOC. Une fonction "pure" est préférable.
+    __show_contact_details(new)
 
 
 if __name__ == "__main__":
