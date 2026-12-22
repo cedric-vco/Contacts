@@ -84,14 +84,19 @@ def __find_by_id(id: int, contacts: list[dict]):
     return next((c for c in contacts if c["id"] == id), None)
 
 
-def find_contacts(contacts: list[dict]): #SOC - 3 responsabilités (input, recherche, affichage)
-    """ """
-    search = input("Chercher par nom/prénom > ").lower()
-    found = [
+def __find_by_name(contacts: list[dict], search: str) -> list[dict]:
+    search = search.lower()
+    return [
         c
         for c in contacts
         if search in c["fname"].lower() or search in c["lname"].lower()
     ]
+
+
+def find_contacts(contacts: list[dict]):
+    """ """
+    search = input("Chercher par nom/prénom > ")
+    found = __find_by_name(contacts, search)
     show_all_contacts(found)
 
 

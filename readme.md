@@ -28,7 +28,7 @@ Les actions s’afficheront dans un **menu de sélection**
 - [x] Créer le sélecteur.
 - [x] Voir tous les contacts.
 - [x] Afficher les détails d’un contact.
-- [ ] Trouver un contact (par son nom).
+- [x] Trouver un contact (par son nom).
 - [ ] Ajouter un contact.
 - [ ] Modifier un contact.
 - [ ] Supprimer un contact.
