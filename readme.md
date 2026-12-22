@@ -32,8 +32,8 @@ Les actions s’afficheront dans un **menu de sélection**
 - [x] Ajouter un contact.
 - [x] Modifier un contact.
 - [x] Supprimer un contact.
-- [ ] Sauvegarder les données (persistance).
-- [ ] Charger les données.
+- [x] Sauvegarder les données (persistance).
+- [x] Charger les données.
 
 Chaque action sera gérée par des **fonctions** spécialisées.
 
