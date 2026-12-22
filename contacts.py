@@ -114,6 +114,17 @@ def show_contact(contacts: list[dict]):
     print(found["fname"])
     print(found["email"])
 
+def add_contact(
+    contacts: list[dict],
+) -> dict:  # SOC (input, création contact, ajout en liste)
+    id = len(contacts) + 1  # unsafe
+    fname = input("Entrez le prénom > ")
+    lname = input("Entrez le nom > ")
+    email = input("Entrez l’adresse email > ")
+
+    contact = {"id": id, "fname": fname, "lname": lname, "email": email}
+    contacts.append(contact)
+
 
 if __name__ == "__main__":
     # Création de dummies

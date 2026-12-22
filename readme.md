@@ -68,3 +68,6 @@ L’intérêt ici est de passer l’*id* (existant) d’un contact afin d’affi
 
 ## Chercher un contact par son nom
 La fonction doit renvoyer **tous** les contacts dont le *nom* ou le *prénom* contient la recherche.
+
+## Ajouter un contact
+La fonction doit créer un dictionnaire puis l’ajouter à la liste. L’*id* doit être censément unique.
