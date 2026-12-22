@@ -20,10 +20,7 @@ def __show_menu(menu: str):  # Affichage du menu
 
 def __build_menu() -> str:  # Génération du menu
     """ """
-    m = ""
-    for i, option in enumerate(MENU_OPTIONS, start=1):
-        m += f"\n{i}\t{option}."
-    return m
+    return "".join(f"\n{i}\t{option}." for i,option in enumerate(MENU_OPTIONS,start=1))
 
 
 def __select_menu() -> int:  # Refactoring SOC
@@ -34,7 +31,7 @@ def __select_menu() -> int:  # Refactoring SOC
             return int(sel)
 
 
-def run_app(contacts: list[dict[int, str]]):  # Composition du menu
+def run_app(contacts: list[dict]):  # Composition du menu
     """ """
     menu = __build_menu()
     selection = -1
@@ -61,14 +58,16 @@ def run_app(contacts: list[dict[int, str]]):  # Composition du menu
             case _:
                 print("Choix invalide")
 
-def show_all_contacts(contacts: list[dict[int, str]]):
+
+def show_all_contacts(contacts: list[dict]):
     """ """
     for contact in contacts:
         print(f"{contact['id']} — {contact['lname'].upper()} {contact['lname']} ")
 
-def __ask_for_id(contact: list[dict[int, str]]) -> int:
+
+def __ask_for_id(contacts: list[dict]):
     """ """
-    valid_ids: set[int] = {c["id"] for c in contacts}
+    valid_ids = {c["id"] for c in contacts}
     while True:
         try:
             contact_id = int(input("Entrez l’id > "))
@@ -80,14 +79,18 @@ def __ask_for_id(contact: list[dict[int, str]]) -> int:
             print("Veuillez réessayer")
 
 
-def __find_by_id(id: int, contacts: list[dict[int, str]]) -> dict[int, str] | None:
+def __find_by_id(id: int, contacts: list[dict]):
     return next((c for c in contacts if c["id"] == id), None)
 
 
-def show_contact(contacts: list[dict[int, str]]):
+def show_contact(contacts: list[dict]):
     """ """
     id = __ask_for_id(contacts)
     found = __find_by_id(id, contacts)
+
+    if found is None:
+        print("Contact introuvable")
+        return
 
     print(found["id"])
     print(f"{found['lname'].upper()}")
@@ -97,7 +100,7 @@ def show_contact(contacts: list[dict[int, str]]):
 
 if __name__ == "__main__":
     # Création de dummies
-    contacts: list[dict[int, str]] = [
+    contacts: list[dict] = [
         {
             "id": 1,
             "fname": "Rocky",
