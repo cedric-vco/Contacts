@@ -1,0 +1,64 @@
+# Gestion de contacts
+
+Le but de l’exercice est de concevoir un logiciel de gestion de contacts simple, en TUI.
+
+## Les mantras
+
+- **KISS**  : _Keep It Simple Stupid_, fais au plus simple.
+- **DRY**   : _Don’t Repeat Yourself_, ne te répète pas.
+- **YAGNI** : _You Aren’t Gonna Need It_, ne code pas ce dont tu n’as pas besoin.
+- **RTFM**  : _Read The F… Manual_, lis la doc.
+- **WTFM**  : _Write The F… Manual_, écris la doc (pour que d’autre la lise…).
+- **SPOT**  : _Single Point Of Truth_, un seul point de vérité (pas de _hard code_).
+- **SOC**   : _Separation of Concerns_, chaque fonction a une responsabilité.
+## Dictionnaire de données
+
+Le stockage en mémoire se fait via une _liste_ de **dicts**:
+
+- id
+- nom
+- prenom
+- email
+
+## Actions de l’application
+
+Les actions s’afficheront dans un **menu de sélection**
+
+- [ ] Afficher le menu.
+  - [ ] Créer le sélecteur.
+- [ ] Voir tous les contacts.
+- [ ] Afficher les détails d’un contact.
+- [ ] Trouver un contact (par son nom).
+- [ ] Ajouter un contact.
+- [ ] Modifier un contact.
+- [ ] Supprimer un contact.
+- [ ] Sauvegarder les données (persistance).
+- [ ] Charger les données.
+
+Chaque action sera gérée par des **fonctions** spécialisées.
+
+## Affichage du menu
+
+Prototypage de la TUI:
+
+```
+Gestion de contacts
+~~~~~~~~~~~~~~~~~~~
+1.  Voir tous les contacts
+2.  Afficher les détails d’un contact
+3.  Rechercher un contact
+4.  Ajouter un contact
+5.  Modifier un contact
+6.  Supprimer un contact
+
+0.  Quitter
+```
+
+> [!NOTE]
+> La TUI est susceptible d’être modifiée.
+
+## Gestion de la sélection du menu
+Il est nécessaire de créer une fonction qui vérifie l’entrée utilisateur pour la sélection dans le menu.
+
+## Voir tous les contacts
+Une question se pose : _comment_ stocker les contacts ?
