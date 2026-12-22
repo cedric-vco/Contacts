@@ -85,12 +85,24 @@ def __find_by_id(id: int, contacts: list[dict]):
 
 
 def __find_by_name(contacts: list[dict], search: str) -> list[dict]:
+    """ """
     search = search.lower()
     return [
         c
         for c in contacts
         if search in c["fname"].lower() or search in c["lname"].lower()
     ]
+
+def __next_id(contacts: list[dict]) -> int:
+    """ """
+    return max([c for c in contacts["id"]]) + 1
+
+
+def __make_contact(
+    id: int, fname: str, lname: str, email: str
+) -> dict:  # Il faudrait vérifier les inputs.
+    """ """
+    return {"id": id, "fname": fname, "lname": lname, "email": email}
 
 
 def find_contacts(contacts: list[dict]):
@@ -116,13 +128,14 @@ def show_contact(contacts: list[dict]):
 
 def add_contact(
     contacts: list[dict],
-) -> dict:  # SOC (input, création contact, ajout en liste)
-    id = len(contacts) + 1  # unsafe
+) -> dict:
+    """ """
+    id = __next_id(contacts)
     fname = input("Entrez le prénom > ")
     lname = input("Entrez le nom > ")
     email = input("Entrez l’adresse email > ")
 
-    contact = {"id": id, "fname": fname, "lname": lname, "email": email}
+    contact = __make_contact(id, fname, lname, email)
     contacts.append(contact)
 
 

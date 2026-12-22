@@ -71,3 +71,4 @@ La fonction doit renvoyer **tous** les contacts dont le *nom* ou le *prénom* co
 
 ## Ajouter un contact
 La fonction doit créer un dictionnaire puis l’ajouter à la liste. L’*id* doit être censément unique.
+Il serait également nécessaire de vérifier que l’on rentre a minima un **lname** et un **email**.
