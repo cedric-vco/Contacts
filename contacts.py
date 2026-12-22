@@ -66,15 +66,33 @@ def show_all_contacts(contacts: list[dict[int, str]]):
     for contact in contacts:
         print(f"{contact['id']} — {contact['lname'].upper()} {contact['lname']} ")
 
+def __ask_for_id(contact: list[dict[int, str]]) -> int:
+    """ """
+    valid_ids: set[int] = {c["id"] for c in contacts}
+    while True:
+        try:
+            contact_id = int(input("Entrez l’id > "))
+            if contact_id in valid_ids:
+                return contact_id
+            else:
+                print("Id inexistant")
+        except ValueError:
+            print("Veuillez réessayer")
+
+
+def __find_by_id(id: int, contacts: list[dict[int, str]]) -> dict[int, str] | None:
+    return next((c for c in contacts if c["id"] == id), None)
+
+
 def show_contact(contacts: list[dict[int, str]]):
     """ """
-    id = int(input("Entrez l’id d’un contact > "))  # SOC, séparer et protéger
-    found = [c for c in contacts if c["id"] == id]  # l’id est unique
-    for f in found:
-        print(f["id"])
-        print(f"{f['lname'].upper()}")
-        print(f["fname"])
-        print(f["email"])
+    id = __ask_for_id(contacts)
+    found = __find_by_id(id, contacts)
+
+    print(found["id"])
+    print(f"{found['lname'].upper()}")
+    print(found["fname"])
+    print(found["email"])
 
 
 if __name__ == "__main__":
