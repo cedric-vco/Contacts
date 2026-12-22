@@ -46,7 +46,7 @@ def run_app(contacts: list[dict]):  # Composition du menu
             case 2:
                 show_contact(contacts)
             case 3:
-                pass
+                find_contacts(contacts)
             case 4:
                 pass
             case 5:
@@ -80,7 +80,19 @@ def __ask_for_id(contacts: list[dict]):
 
 
 def __find_by_id(id: int, contacts: list[dict]):
+    """ """
     return next((c for c in contacts if c["id"] == id), None)
+
+
+def find_contacts(contacts: list[dict]): #SOC - 3 responsabilités (input, recherche, affichage)
+    """ """
+    search = input("Chercher par nom/prénom > ").lower()
+    found = [
+        c
+        for c in contacts
+        if search in c["fname"].lower() or search in c["lname"].lower()
+    ]
+    show_all_contacts(found)
 
 
 def show_contact(contacts: list[dict]):

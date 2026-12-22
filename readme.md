@@ -27,7 +27,7 @@ Les actions s’afficheront dans un **menu de sélection**
 - [x] Afficher le menu.
 - [x] Créer le sélecteur.
 - [x] Voir tous les contacts.
-- [ ] Afficher les détails d’un contact.
+- [x] Afficher les détails d’un contact.
 - [ ] Trouver un contact (par son nom).
 - [ ] Ajouter un contact.
 - [ ] Modifier un contact.
@@ -65,3 +65,6 @@ Une question se pose : _comment_ stocker les contacts ?
 
 ## Afficher les détails d’un contact
 L’intérêt ici est de passer l’*id* (existant) d’un contact afin d’afficher toute la fiche contact.
+
+## Chercher un contact par son nom
+La fonction doit renvoyer **tous** les contacts dont le *nom* ou le *prénom* contient la recherche.
